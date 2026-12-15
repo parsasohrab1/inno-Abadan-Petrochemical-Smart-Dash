@@ -31,8 +31,9 @@ apps/dashboard/.vite/
 # ---- Data (synthetic + generated) ----
 data/synthetic/*
 !data/synthetic/.gitkeep
-data/raw/*
-!data/raw/.gitkeep
+# Keep provenance + checksums; large raw CSVs stay local / re-downloadable
+data/raw/uci_steel/
+data/raw/uci_ccpp/
 ml/models/artifacts/*
 !ml/models/artifacts/.gitkeep
 *.parquet

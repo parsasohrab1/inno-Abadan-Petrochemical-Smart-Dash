@@ -49,6 +49,17 @@ test: ## Run tests
 	pytest
 	cd apps/dashboard && npm run test --if-present
 
+.PHONY: download-public
+download-public: ## Download UCI Steel + CCPP public datasets (maturity level 5)
+	python3 scripts/download_public_data.py
+
+.PHONY: maturity5
+maturity5: download-public ## One-command public-data validation → results/results.json + figures
+	python3 scripts/run_maturity5_eval.py
+
+.PHONY: reproduce
+reproduce: maturity5 test ## Full reproducible maturity level 5 path
+
 .PHONY: fmt
 fmt: ## Format code
 	ruff check --fix services ml scripts

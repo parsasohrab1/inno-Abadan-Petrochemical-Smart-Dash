@@ -683,3 +683,41 @@ make train     # train the fault detection model and RUL estimator on synthetic 
 make seed      # generate and load synthetic data (section 10)
 make dashboard # run the frontend on http://localhost:5173
 ```
+
+---
+
+## Maturity level 5 evidence
+
+Validated **operations-dashboard KPI alerting** prototype on **real public industrial data** (not Abadan plant SCADA; not closed-loop control).
+
+### Data
+
+| Dataset | Role | Source | Licence / terms | Local path | SHA-256 | Downloaded (UTC) |
+|---|---|---|---|---|---|---|
+| UCI Steel Industry Energy Consumption | Primary temporal + LOO | [UCI 851](https://archive.ics.uci.edu/dataset/851/steel+industry+energy+consumption) | UCI archive terms | `data/raw/uci_steel/Steel_industry_data.csv` | `9b1cee6f9cb9cd9df2b95814ca90a9a2ff15b7f5f1fba0fae3c643e82072eacc` | 2026-12-15T06:50:35Z |
+| UCI Combined Cycle Power Plant | External utilities soft-sensor | [UCI 294](https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant) | UCI archive terms | `data/raw/uci_ccpp/Folds5x2_pp.csv` | `51848da3c8b8c29f709f159fad95443eaa8ff2e95c721a00bba582048cd207e4` | 2026-12-15T06:50:35Z |
+
+Provenance notes: [`data/raw/DATA_PROVENANCE.md`](data/raw/DATA_PROVENANCE.md). Checksums: [`data/raw/checksums.sha256`](data/raw/checksums.sha256).
+
+### How to reproduce (one command)
+
+```bash
+python3 -m pip install -e ".[dev]"
+make reproduce   # download → results/results.json + figures → pytest
+# or: make maturity5
+```
+
+Pipeline: `scripts/download_public_data.py` → `scripts/run_maturity5_eval.py` → `results/results.json`, `results/figures/fig1…fig4.png`.
+
+### Headline results (from `results/results.json`)
+
+- Steel `Usage_kWh` conformal (α=0.10): MAE ≈ **6.22** kWh/15‑min, empirical coverage ≈ **0.938**, false-alert rate ≈ **0.060** (vs rolling-z and IsolationForest baselines).
+- Leave-one-`Load_Type`-out coverage reported per load class in `results.json`.
+- External CCPP `PE` soft-sensor: MAE ≈ **3.59**, coverage ≈ **0.887** (domain-transfer utilities check).
+
+### Limits (honest)
+
+- Public teaching/industrial tables only — **not** Abadan petrochemical tags or plant deployment.
+- Spike labels used for ranking are statistical proxies, not annotated equipment faults.
+- CCPP external set has a different schema (power-plant PE); transfer is intentional and disclosed.
+- No claim of live DCS integration, operator certification, or closed-loop control.

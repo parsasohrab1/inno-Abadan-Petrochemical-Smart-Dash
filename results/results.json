@@ -1,0 +1,154 @@
+{
+  "product": "abadan-dash",
+  "product_name": "Petrochemical Smart Operations Dashboard",
+  "maturity_level": 5,
+  "maturity_claim": "maturity level 5 \u2014 integrated operations-dashboard KPI alerting prototype validated on real UCI Steel Industry Energy Consumption (temporal held-out + leave-one-Load_Type-out) with conformal false-alarm control and baselines, plus external utilities soft-sensor check on UCI Combined Cycle Power Plant. Not plant SCADA deployment and not closed-loop control.",
+  "alpha": 0.1,
+  "run_utc": "2026-12-15T06:53:28Z",
+  "primary": {
+    "dataset": "UCI Steel Industry Energy Consumption",
+    "n_total": 35040,
+    "splits": {
+      "train": 24528,
+      "calib": 5256,
+      "test": 5256
+    },
+    "usage_kwh_conformal": {
+      "n": 5256,
+      "alert_rate": 0.062214611872146115,
+      "false_alert_rate": 0.06024785510009533,
+      "n_alerts": 327,
+      "precision": 0.03363914373088685,
+      "recall": 1.0,
+      "f1": 0.06508875739644969,
+      "tp": 11,
+      "fp": 316,
+      "fn": 0,
+      "tn": 4929,
+      "mae": 6.221487426362087,
+      "rmse": 7.870614518823101,
+      "coverage": 0.9377853881278538,
+      "conformal_q": 13.393150255074879,
+      "target_coverage": 0.9
+    },
+    "usage_kwh_baselines": {
+      "rolling_zscore": {
+        "n": 5256,
+        "alert_rate": 0.020167427701674276,
+        "false_alert_rate": 0.02001906577693041,
+        "n_alerts": 106,
+        "precision": 0.009433962264150943,
+        "recall": 0.09090909090909091,
+        "f1": 0.017094017094017092,
+        "tp": 1,
+        "fp": 105,
+        "fn": 10,
+        "tn": 5140
+      },
+      "isolation_forest": {
+        "n": 5256,
+        "alert_rate": 0.23725266362252664,
+        "false_alert_rate": 0.23755958055290752,
+        "n_alerts": 1247,
+        "precision": 0.0008019246190858059,
+        "recall": 0.09090909090909091,
+        "f1": 0.0015898251192368838,
+        "tp": 1,
+        "fp": 1246,
+        "fn": 10,
+        "tn": 3999
+      }
+    },
+    "co2_conformal": {
+      "n": 5256,
+      "alert_rate": 0.07819634703196347,
+      "false_alert_rate": 0.07819634703196347,
+      "n_alerts": 411,
+      "mae": 0.0037025597330640047,
+      "rmse": 0.004514177153099187,
+      "coverage": 0.9218036529680366,
+      "conformal_q": 0.007510621885398611,
+      "target_coverage": 0.9
+    },
+    "leave_one_load_type_out": {
+      "Light_Load": {
+        "n": 18072,
+        "mae": 15.231478030262679,
+        "rmse": 19.13594929405386,
+        "coverage": 0.6064077025232404,
+        "conformal_q": 17.17784654598239,
+        "target_coverage": 0.9
+      },
+      "Maximum_Load": {
+        "n": 7272,
+        "mae": 9.712752658813264,
+        "rmse": 13.40311064403033,
+        "coverage": 0.6607535753575358,
+        "conformal_q": 10.43723366456868,
+        "target_coverage": 0.9
+      },
+      "Medium_Load": {
+        "n": 9696,
+        "mae": 9.521185842723488,
+        "rmse": 13.709497317296405,
+        "coverage": 0.7747524752475248,
+        "conformal_q": 11.757239075688595,
+        "target_coverage": 0.9
+      }
+    },
+    "operational_replay": {
+      "mean_infer_latency_ms_per_row": 0.003348933219172587,
+      "usage_alert_rate": 0.062214611872146115,
+      "co2_alert_rate": 0.07819634703196347,
+      "spike_proxy_prevalence": 0.0020928462709284626
+    },
+    "dashboard_kpi_summary": {
+      "heldout_means": {
+        "Usage_kWh": 24.5912899543379,
+        "CO2(tCO2)": 0.010076103500761036
+      },
+      "heldout_alert_share": {
+        "Usage_kWh": 0.062214611872146115,
+        "CO2(tCO2)": 0.07819634703196347
+      }
+    }
+  },
+  "external_validation": {
+    "uci_ccpp": {
+      "dataset": "UCI Combined Cycle Power Plant",
+      "n_total": 9568,
+      "n_test": 2392,
+      "note": "Domain-transfer utilities soft-sensor; not steel plant data and not Abadan SCADA.",
+      "pe_conformal": {
+        "n": 2392,
+        "alert_rate": 0.1132943143812709,
+        "false_alert_rate": 0.1132943143812709,
+        "n_alerts": 271,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 271,
+        "fn": 0,
+        "tn": 2121,
+        "mae": 3.5857175757047774,
+        "rmse": 4.53440946234045,
+        "coverage": 0.8867056856187291,
+        "conformal_q": 6.911296042815536,
+        "target_coverage": 0.9
+      }
+    }
+  },
+  "figures": [
+    "figures/fig1_usage_conformal_replay.png",
+    "figures/fig2_false_alert_rates.png",
+    "figures/fig3_loo_load_type_coverage.png",
+    "figures/fig4_ccpp_external_pe.png"
+  ],
+  "limits": [
+    "Public industrial teaching datasets \u2014 not Abadan petrochemical plant tags.",
+    "Spike labels are statistical proxies, not annotated equipment faults.",
+    "CCPP external set is domain transfer (power plant PE), not identical KPI schema.",
+    "No claim of live DCS integration, operator certification, or closed-loop control."
+  ]
+}
